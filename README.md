@@ -1,5 +1,9 @@
 # Boro's server
 
+> **Moved.** Boro's server now lives in the `Server` folder of the
+> [boro](https://github.com/tanzil7890/boro) repository, where it is developed. This repository
+> is archived at its first commit and is no longer updated.
+
 The part of [Boro](https://github.com/tanzil7890/boro) that the bots live on.
 
 Boro is a Mac app that lives in the notch. Its bots are AI teammates that keep working when the
