@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Boro menggunakan kamera agar Anda dapat melampirkan foto ke pesan untuk bot.",
+    "NSPhotoLibraryUsageDescription": "Boro menggunakan perpustakaan foto Anda agar Anda dapat melampirkan gambar ke pesan untuk bot.",
+    "NSPhotoLibraryAddUsageDescription": "Boro menyimpan foto dan video yang Anda unduh dari Artefak ke perpustakaan foto Anda.",
+    "NSLocalNetworkUsageDescription": "Boro terhubung ke server Boro yang di-host sendiri di jaringan lokal Anda.",
+    "NSMicrophoneUsageDescription": "Boro menggunakan mikrofon untuk panggilan suara dengan bot Anda.",
+    "NSSpeechRecognitionUsageDescription": "Boro mengubah ucapan Anda menjadi pesan selama panggilan suara.",
+    "NSFaceIDUsageDescription": "Izinkan Boro mengakses data biometrik Face ID Anda."
+  }
+}

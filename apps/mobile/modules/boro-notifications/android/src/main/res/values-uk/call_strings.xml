@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="boro_call_channel">Виклик</string>
+  <string name="boro_call_title">Виклик у Boro</string>
+  <string name="boro_call_text">Мікрофон увімкнено</string>
+  <string name="boro_call_answer">Відповісти</string>
+  <string name="boro_call_decline">Відхилити</string>
+</resources>

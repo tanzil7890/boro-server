@@ -1,0 +1,22 @@
+appId: com.boro.app
+---
+# Restart without clearing app data, so a dev client's bundler URL stays put.
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "Account|Settings|Sign up for Boro|Sign in to Boro"
+    timeout: 40000
+- runFlow:
+    when:
+      visible: "Account|Settings"
+    commands:
+      - openLink: "boro:///account"
+      - scrollUntilVisible:
+          element: "Sign out"
+          direction: DOWN
+          speed: 85
+          timeout: 30000
+      - tapOn: "Sign out"
+- extendedWaitUntil:
+    visible: "Sign up for Boro|Sign in to Boro"
+    timeout: 20000

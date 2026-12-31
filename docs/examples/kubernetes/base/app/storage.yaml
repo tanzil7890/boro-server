@@ -1,0 +1,30 @@
+# See ../../../../self-host-kubernetes.md before applying.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: boro-data
+  labels:
+    boro.example/phase: app
+  namespace: boro
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 30Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: boro-web-assets
+  labels:
+    boro.example/phase: app
+  namespace: boro
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 2Gi

@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Boro dùng camera để bạn đính kèm ảnh vào tin nhắn gửi trợ lý.",
+    "NSPhotoLibraryUsageDescription": "Boro dùng thư viện ảnh để bạn đính kèm ảnh vào tin nhắn gửi trợ lý.",
+    "NSPhotoLibraryAddUsageDescription": "Boro lưu ảnh và video bạn tải từ tác phẩm vào thư viện ảnh của bạn.",
+    "NSLocalNetworkUsageDescription": "Boro kết nối tới máy chủ Boro tự lưu trữ trong mạng nội bộ của bạn.",
+    "NSMicrophoneUsageDescription": "Boro dùng micro khi bạn trò chuyện bằng giọng nói với trợ lý.",
+    "NSSpeechRecognitionUsageDescription": "Boro chuyển lời nói của bạn thành chữ khi trò chuyện bằng giọng nói.",
+    "NSFaceIDUsageDescription": "Cho phép Boro dùng Face ID"
+  }
+}

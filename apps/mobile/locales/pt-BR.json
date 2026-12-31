@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "O Boro usa a câmera para que você possa anexar fotos a uma mensagem para um bot.",
+    "NSPhotoLibraryUsageDescription": "O Boro usa sua fototeca para que você possa anexar imagens a uma mensagem para um bot.",
+    "NSPhotoLibraryAddUsageDescription": "O Boro salva na sua fototeca as fotos e os vídeos que você baixa dos Artefatos.",
+    "NSLocalNetworkUsageDescription": "O Boro se conecta a um servidor Boro auto-hospedado na sua rede local.",
+    "NSMicrophoneUsageDescription": "O Boro usa o microfone para chamadas de voz com seus bots.",
+    "NSSpeechRecognitionUsageDescription": "O Boro transforma sua fala em mensagens durante as chamadas de voz.",
+    "NSFaceIDUsageDescription": "Permita que o Boro use o Face ID."
+  }
+}

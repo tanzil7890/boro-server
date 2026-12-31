@@ -1,0 +1,49 @@
+# See ../../../../self-host-kubernetes.md before applying.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: boro-controller
+  labels:
+    boro.example/phase: foundation
+  namespace: boro
+automountServiceAccountToken: true
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: boro-computers
+  labels:
+    boro.example/phase: foundation
+  namespace: boro-sandboxes
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - pods
+    verbs:
+      - create
+      - get
+      - delete
+  - apiGroups:
+      - ""
+    resources:
+      - pods/exec
+    verbs:
+      - create
+      - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: boro-computers
+  labels:
+    boro.example/phase: foundation
+  namespace: boro-sandboxes
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: boro-computers
+subjects:
+  - kind: ServiceAccount
+    name: boro-controller
+    namespace: boro

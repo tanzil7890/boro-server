@@ -1,0 +1,82 @@
+import { useExternalLinkOpener } from "@boro/chat-ui/web";
+import type { MessageBlock } from "@boro/contracts";
+import { cloudAgentHttpsUrl } from "@boro/core";
+import { Badge } from "@boro/ui-web";
+import { Trans } from "@lingui/react/macro";
+import type { MouseEvent } from "react";
+import { BuiCard } from "../ai/primitives";
+
+export function CloudAgentCard({
+  block,
+}: {
+  block: Extract<MessageBlock, { kind: "cloud_agent" }>;
+}) {
+  const { open, dialog } = useExternalLinkOpener();
+  const prHref = cloudAgentHttpsUrl(block.prUrl);
+  const href = prHref ?? cloudAgentHttpsUrl(block.url);
+  const hold = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 && event.button !== 1) return;
+    event.preventDefault();
+    if (href) open(href);
+  };
+  const content = (
+    <BuiCard
+      className="flex w-80 max-w-full flex-col gap-2 px-4 py-3 text-body text-foreground"
+      data-testid="cloud-agent-card"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <span className="min-w-0 font-medium wrap-anywhere" dir="auto">
+          {block.title}
+        </span>
+        <Badge
+          variant="secondary"
+          className={
+            block.status === "failed"
+              ? "text-destructive"
+              : block.status === "finished"
+                ? "text-success"
+                : "text-muted-foreground"
+          }
+        >
+          {block.status === "running" ? (
+            <Trans>running</Trans>
+          ) : block.status === "finished" ? (
+            <Trans>finished</Trans>
+          ) : block.status === "cancelled" ? (
+            <Trans>cancelled</Trans>
+          ) : block.status === "expired" ? (
+            <Trans>expired</Trans>
+          ) : (
+            <Trans>failed</Trans>
+          )}
+        </Badge>
+      </div>
+      {prHref ? (
+        <span className="text-muted-foreground">
+          <Trans>Pull request</Trans>
+        </span>
+      ) : block.branch ? (
+        <span className="wrap-anywhere text-muted-foreground" dir="auto">
+          {block.branch}
+        </span>
+      ) : null}
+    </BuiCard>
+  );
+  return href ? (
+    <>
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        className="block max-w-full no-underline"
+        onClick={hold}
+        onAuxClick={hold}
+      >
+        {content}
+      </a>
+      {dialog}
+    </>
+  ) : (
+    content
+  );
+}

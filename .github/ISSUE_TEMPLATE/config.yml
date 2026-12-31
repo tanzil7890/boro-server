@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerabilities
+    url: https://github.com/tanzil7890/boro-server/security/advisories/new
+    about: Report security issues privately here. Do not open a public issue.

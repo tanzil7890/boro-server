@@ -1,0 +1,59 @@
+# See ../../../../self-host-kubernetes.md before applying.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: boro-migrate
+  labels:
+    boro.example/phase: migrate
+  namespace: boro
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: boro-migrate
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: migrate
+          image: ghcr.io/tanzil7890/boro-server/app
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+              ephemeral-storage: 128Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+              ephemeral-storage: 2Gi
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: boro-secrets
+                  key: DATABASE_URL
+            - name: DATABASE_MIGRATION_URL
+              valueFrom:
+                secretKeyRef:
+                  name: boro-secrets
+                  key: DATABASE_MIGRATION_URL
+            - name: BORO_DEPLOYED_MIGRATIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: boro-migration-state
+                  key: BORO_DEPLOYED_MIGRATIONS
+          command:
+            - node
+            - dist/cli/migrate-database.js
+          workingDir: /app/apps/api

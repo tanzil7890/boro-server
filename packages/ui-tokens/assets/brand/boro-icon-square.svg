@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="100 100 824 824">
+  <!-- Boro's mark: the face in the name. The two o's of "boro" are eyes that look up, towards the notch; the r between them is the nose. -->
+  <defs>
+    <linearGradient id="bg" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#FFF0A8"/><stop offset=".45" stop-color="#FFD666"/><stop offset="1" stop-color="#FFB23E"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".16"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+  <g stroke-linecap="round">
+    <circle cx="274" cy="548" r="122" fill="none" stroke="#17131F" stroke-width="64"/>
+    <circle cx="292" cy="524" r="46" fill="#17131F"/>
+    <circle cx="306" cy="508" r="13" fill="#fff"/>
+    <circle cx="750" cy="548" r="122" fill="none" stroke="#17131F" stroke-width="64"/>
+    <circle cx="768" cy="524" r="46" fill="#17131F"/>
+    <circle cx="782" cy="508" r="13" fill="#fff"/>
+    <path d="M482 670V430M482 520C482 452 528 426 576 434" fill="none" stroke="#17131F" stroke-width="64"/>
+  </g>
+  <rect x="100" y="100" width="824" height="824" fill="url(#sheen)"/>
+</svg>

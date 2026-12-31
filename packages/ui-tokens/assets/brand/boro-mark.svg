@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="92 128 840 840">
+  <!-- Boro's mark: the face in the name. The two o's of "boro" are eyes that look up, towards the notch; the r between them is the nose. -->
+  <g stroke-linecap="round">
+    <circle cx="274" cy="548" r="122" fill="none" stroke="#17131F" stroke-width="64"/>
+    <circle cx="292" cy="524" r="46" fill="#17131F"/>
+    <circle cx="306" cy="508" r="13" fill="#fff"/>
+    <circle cx="750" cy="548" r="122" fill="none" stroke="#17131F" stroke-width="64"/>
+    <circle cx="768" cy="524" r="46" fill="#17131F"/>
+    <circle cx="782" cy="508" r="13" fill="#fff"/>
+    <path d="M482 670V430M482 520C482 452 528 426 576 434" fill="none" stroke="#17131F" stroke-width="64"/>
+  </g>
+</svg>

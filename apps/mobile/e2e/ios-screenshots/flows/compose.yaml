@@ -1,0 +1,38 @@
+appId: com.boro.app
+name: Compose
+---
+- runFlow:
+    file: ../subflows/sign-in.yaml
+    env:
+      BORO_ACTIVE_EMAIL: ${BORO_SCREENSHOT_EMAIL}
+- openLink: "boro:///new-space"
+- extendedWaitUntil:
+    visible: "Customer support|Create space"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 02-new-space
+- tapOn: "Cancel"
+- openLink: "boro:///new-bot"
+- extendedWaitUntil:
+    visible: "Name your Bot"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 02b-new-bot
+- tapOn: "Cancel"
+- openLink: "boro:///new-group"
+- extendedWaitUntil:
+    visible: "Search bots"
+    timeout: 15000
+- tapOn: "Researcher"
+- tapOn: "Writer"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 03-new-group
+- tapOn: "Next"
+- assertVisible: "Create without a name"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 04-new-group-name
+- openLink: "boro:///"

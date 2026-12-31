@@ -1,0 +1,177 @@
+import {
+  connectionForModelChoice,
+  modelDefaultThinkingLevel,
+  modelThinkingLevels,
+} from "@boro/core";
+import { thinkingLevelLabel } from "@boro/i18n/thinking-level";
+import {
+  Button,
+  Checkbox,
+  Field,
+  FieldLabel,
+  OptionSelect,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Switch,
+} from "@boro/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { useQuery } from "@tanstack/react-query";
+import { SlidersHorizontal } from "lucide-react";
+import { connectedModelOptions, parseModelOptionKey } from "../../../lib/models/model-catalog";
+import { useSpaceQueries } from "../../../lib/query/query";
+import type { RoutineDraftState } from "../../../lib/routines/routine-draft";
+
+/** The advanced popover that picks a model and thinking level for this routine. */
+export function RoutineModelSettings({
+  draft,
+  onChange,
+  fieldId,
+  messagingApp,
+  computerOffered = false,
+}: {
+  draft: RoutineDraftState;
+  onChange: (next: RoutineDraftState) => void;
+  fieldId: string;
+  /** The viewer owns the routine and its bot and has a computer paired. */
+  messagingApp?: string;
+  computerOffered?: boolean;
+}) {
+  const { t } = useLingui();
+  const queries = useSpaceQueries();
+  const credentials = useQuery(queries.models.credentials.queryOptions()).data ?? [];
+  const catalog = useQuery(queries.models.list.queryOptions()).data ?? [];
+  const modelOptions = connectedModelOptions(credentials, catalog);
+  const selectedModel = draft.modelKey ? parseModelOptionKey(draft.modelKey) : null;
+  const selectedEntry = selectedModel
+    ? catalog.find(
+        (entry) => entry.provider === selectedModel.provider && entry.id === selectedModel.modelId,
+      )
+    : undefined;
+  const selectedCredential = selectedModel
+    ? connectionForModelChoice(credentials, selectedModel)
+    : undefined;
+  const thinkingOptions = modelThinkingLevels(
+    selectedCredential,
+    selectedEntry,
+    selectedModel?.modelId,
+  ).filter((level) => level !== "off");
+  const defaultThinkingLevel = modelDefaultThinkingLevel(
+    selectedCredential,
+    selectedModel?.modelId,
+    thinkingOptions,
+  );
+
+  return (
+    <Popover>
+      <PopoverTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="relative ml-auto text-muted-foreground"
+            aria-label={t`Advanced`}
+            title={t`Advanced`}
+          />
+        }
+      >
+        <SlidersHorizontal />
+        {draft.modelKey || (!draft.watch && (draft.inChat || draft.useComputer)) ? (
+          <span
+            aria-hidden
+            className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-muted-foreground"
+          />
+        ) : null}
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-96 max-w-[calc(100vw-2rem)] space-y-5 p-4">
+        <Field>
+          <FieldLabel htmlFor={`${fieldId}-model`} className="font-normal text-muted-foreground">
+            <Trans>Model</Trans>
+          </FieldLabel>
+          <OptionSelect
+            id={`${fieldId}-model`}
+            value={draft.modelKey}
+            onValueChange={(modelKey) => onChange({ ...draft, modelKey, thinkingLevel: "" })}
+            options={[
+              { value: "", label: t`Bot's model` },
+              ...(draft.modelKey && !modelOptions.some((option) => option.key === draft.modelKey)
+                ? [{ value: draft.modelKey, label: selectedModel?.modelId ?? draft.modelKey }]
+                : []),
+              ...modelOptions.map((option) => ({ value: option.key, label: option.label })),
+            ]}
+          />
+        </Field>
+
+        {thinkingOptions.length ? (
+          <Field>
+            <FieldLabel
+              htmlFor={`${fieldId}-thinking`}
+              className="font-normal text-muted-foreground"
+            >
+              <Trans>Thinking</Trans>
+            </FieldLabel>
+            <OptionSelect
+              id={`${fieldId}-thinking`}
+              value={draft.thinkingLevel}
+              onValueChange={(thinkingLevel) => onChange({ ...draft, thinkingLevel })}
+              options={[
+                { value: "", label: t`Default (${thinkingLevelLabel(defaultThinkingLevel)})` },
+                ...thinkingOptions.map((level) => ({
+                  value: level,
+                  label: thinkingLevelLabel(level),
+                })),
+              ]}
+            />
+          </Field>
+        ) : null}
+
+        {messagingApp ? (
+          <Field orientation="horizontal">
+            <Switch
+              id={`${fieldId}-messaging-app`}
+              checked={draft.sendToMessagingApp ?? true}
+              onCheckedChange={(sendToMessagingApp) => onChange({ ...draft, sendToMessagingApp })}
+            />
+            <FieldLabel
+              htmlFor={`${fieldId}-messaging-app`}
+              className="font-normal text-muted-foreground"
+            >
+              <Trans>Also send replies to {messagingApp}</Trans>
+            </FieldLabel>
+          </Field>
+        ) : null}
+        {draft.watch ? null : (
+          <Field orientation="horizontal">
+            <Switch
+              id={`${fieldId}-in-chat`}
+              checked={draft.inChat}
+              onCheckedChange={(inChat) => onChange({ ...draft, inChat })}
+            />
+            <FieldLabel
+              htmlFor={`${fieldId}-in-chat`}
+              className="font-normal text-muted-foreground"
+            >
+              <Trans>Run in the chat</Trans>
+            </FieldLabel>
+          </Field>
+        )}
+
+        {computerOffered ? (
+          <Field orientation="horizontal">
+            <Switch
+              id={`${fieldId}-computer`}
+              checked={draft.useComputer}
+              onCheckedChange={(useComputer) => onChange({ ...draft, useComputer })}
+            />
+            <FieldLabel
+              htmlFor={`${fieldId}-computer`}
+              className="font-normal text-muted-foreground"
+            >
+              <Trans>Use my computer</Trans>
+            </FieldLabel>
+          </Field>
+        ) : null}
+      </PopoverContent>
+    </Popover>
+  );
+}

@@ -1,0 +1,9 @@
+# Optional drop-in: /etc/systemd/system/boro-backup.service.d/alerts.conf
+[Unit]
+OnFailure=boro-backup-alert.service
+
+[Service]
+ExecStartPost=-/usr/local/sbin/boro-host-alert backup-failure ""
+ReadWritePaths=/var/lib/boro/alerts
+StateDirectory=boro/alerts
+StateDirectoryMode=0700

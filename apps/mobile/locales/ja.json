@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Boro はボットへのメッセージに写真を添付するためにカメラを使用します。",
+    "NSPhotoLibraryUsageDescription": "Boro はボットへのメッセージに画像を添付するために写真ライブラリを使用します。",
+    "NSPhotoLibraryAddUsageDescription": "Boro は成果物からダウンロードした写真やビデオを写真ライブラリに保存します。",
+    "NSLocalNetworkUsageDescription": "Boro はローカルネットワーク上のセルフホストの Boro サーバーに接続します。",
+    "NSMicrophoneUsageDescription": "Boro はボットとの音声通話にマイクを使用します。",
+    "NSSpeechRecognitionUsageDescription": "Boro は音声通話中にあなたの話した内容をメッセージに変換します。",
+    "NSFaceIDUsageDescription": "Boro に Face ID の使用を許可します。"
+  }
+}

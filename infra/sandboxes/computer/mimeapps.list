@@ -1,0 +1,6 @@
+[Default Applications]
+x-scheme-handler/http=boro-browser.desktop
+x-scheme-handler/https=boro-browser.desktop
+text/html=boro-browser.desktop
+x-scheme-handler/about=boro-browser.desktop
+x-scheme-handler/unknown=boro-browser.desktop
